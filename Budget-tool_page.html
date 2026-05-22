@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PocketPlanner — Budget Tools</title>
+  <link rel="stylesheet" href="budget_tool_page.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="Home_page.html"> Pocket<span>Planner</span></a>
+  <div class="links">
+    <a href="Home_page.html">Home</a>
+    <a class="active" href="budget.html">Budget</a>
+    <a href="Gallery_page.html">Gallery</a>
+    <a href="Package_page.html">Packages</a>
+    <a href="Resource_page.html">Resources</a>
+    <a href="Contact_page.html">Sign In</a>
+  </div>
+</nav>
+
+<header class="header">
+  <h1>Budget Tools</h1>
+  <p>Track income, expenses, and savings goals easily.</p>
+</header>
+
+<section class="summary">
+  <div> Income <span id="totalIncome">Nu. 0</span></div>
+  <div> Expenses <span id="totalExpenses">Nu. 0</span></div>
+  <div> Balance <span id="netBalance">Nu. 0</span></div>
+  <div> Savings <span id="savingsRate">0%</span></div>
+</section>
+
+<section class="grid">
+
+  <div class="card">
+    <h2>Income</h2>
+    <input id="incomeSource" placeholder="Source">
+    <input id="incomeAmount" type="number" placeholder="Amount">
+    <input id="incomeDate" type="date">
+    <button onclick="addIncome()">Add</button>
+    <div id="incomeList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Expenses</h2>
+    <input id="expName" placeholder="Description">
+    <input id="expAmount" type="number" placeholder="Amount">
+    <select id="expCategory">
+      <option value="">Category</option>
+      <option>Food</option>
+      <option>Transport</option>
+      <option>Housing</option>
+      <option>Other</option>
+    </select>
+    <input id="expDate" type="date">
+    <button onclick="addExpense()">Add</button>
+    <div id="expenseList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Goals</h2>
+    <input id="goalName" placeholder="Goal">
+    <input id="goalTarget" type="number" placeholder="Target">
+    <input id="goalSaved" type="number" placeholder="Saved">
+    <input id="goalDeadline" type="date">
+    <button onclick="addGoal()">Add</button>
+    <div id="goalList"></div>
+  </div>
+
+</section>
+
+<script>
+let incomes = [], expenses = [], goals = [];
+
+const fmt = n => "Nu. " + (+n).toFixed(2);
+
+function update() {
+  let inTotal = incomes.reduce((a,b)=>a+b.amount,0);
+  let exTotal = expenses.reduce((a,b)=>a+b.amount,0);
+  let bal = inTotal - exTotal;
+  let rate = inTotal ? Math.round((bal/inTotal)*100) : 0;
+
+  totalIncome.textContent = fmt(inTotal);
+  totalExpenses.textContent = fmt(exTotal);
+  netBalance.textContent = fmt(bal);
+  savingsRate.textContent = rate + "%";
+}
+
+function addIncome(){
+  incomes.push({
+    source: incomeSource.value,
+    amount: +incomeAmount.value,
+    date: incomeDate.value
+  });
+  render();
+}
+
+function addExpense(){
+  expenses.push({
+    name: expName.value,
+    amount: +expAmount.value,
+    category: expCategory.value,
+    date: expDate.value
+  });
+  render();
+}
+
+function addGoal(){
+  goals.push({
+    name: goalName.value,
+    target: +goalTarget.value,
+    saved: +goalSaved.value
+  });
+  render();
+}
+
+function render(){
+
+  incomeList.innerHTML = incomes.map(i =>
+    `<p>${i.source} - ${fmt(i.amount)}</p>`).join("");
+
+  expenseList.innerHTML = expenses.map(e =>
+    `<p>${e.name} (${e.category}) - ${fmt(e.amount)}</p>`).join("");
+
+  goalList.innerHTML = goals.map(g => {
+    let p = Math.min(100, (g.saved/g.target)*100 || 0);
+    return `<p>${g.name} - ${p.toFixed(0)}%</p>`;
+  }).join("");
+
+  update();
+}
+
+const today = new Date().toISOString().split('T')[0];
+incomeDate.value = today;
+expDate.value = today;
+</script>
+
+</body>
+</html>

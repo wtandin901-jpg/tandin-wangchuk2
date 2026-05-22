@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PocketPlanner — Resources</title>
+  <link rel="stylesheet" href="resouce.css"/>
+</head>
+
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="Home_page.html" class="logo"> Pocket<span>Planner</span></a>
+
+    <ul class="nav-links">
+      <li><a href="Home_page.html">Home</a></li>
+      <li><a href="Budget-tool_page.html">Budget</a></li>
+      <li><a href="Gallery_page.html">Gallery</a></li>
+      <li><a href="Package_page.html">Packages</a></li>
+      <li><a class="active" href="Resource_page.html">Resources</a></li>
+      <li><a class="signin" href="Contact_page.html">Sign In</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="header">
+  <h1>Financial Resources</h1>
+  <p>Learn smart money management</p>
+</header>
+
+<main class="container">
+
+  <div class="filters">
+    <button class="active" onclick="filterCards('all', this)">All</button>
+    <button onclick="filterCards('budgeting', this)">Budgeting</button>
+    <button onclick="filterCards('saving', this)">Saving</button>
+    <button onclick="filterCards('spending', this)">Spending</button>
+    <button onclick="filterCards('debt', this)">Debt</button>
+    <button onclick="filterCards('investing', this)">Investing</button>
+  </div>
+
+  <section class="feature">
+    <h2>50/30/20 Rule</h2>
+    <p>50% Needs, 30% Wants, 20% Savings</p>
+  </section>
+
+  <h2 class="section-title">Resources</h2>
+
+  <div class="grid">
+
+    <div class="card budgeting" onclick="toggleCard(this)">
+      <h3>Monthly Budget Guide</h3>
+      <p class="short">Learn how to create your first budget step by step.</p>
+      <p class="full">Track income, control spending, and set limits effectively.</p>
+    </div>
+
+    <div class="card saving" onclick="toggleCard(this)">
+      <h3>Save Automatically</h3>
+      <p class="short">Pay yourself first before spending money.</p>
+      <p class="full">Automate savings right after salary is received.</p>
+    </div>
+
+    <div class="card spending" onclick="toggleCard(this)">
+      <h3>Track Expenses</h3>
+      <p class="short">Small expenses matter more than you think.</p>
+      <p class="full">Even small daily expenses affect yearly savings.</p>
+    </div>
+
+    <div class="card debt" onclick="toggleCard(this)">
+      <h3>Debt Methods</h3>
+      <p class="short">Avalanche vs Snowball strategy.</p>
+      <p class="full">Two powerful methods to eliminate debt faster.</p>
+    </div>
+
+    <div class="card saving" onclick="toggleCard(this)">
+      <h3>Emergency Fund</h3>
+      <p class="short">Save 3–6 months of expenses.</p>
+      <p class="full">Protect yourself from financial emergencies.</p>
+    </div>
+
+    <div class="card investing" onclick="toggleCard(this)">
+      <h3>Investing Basics</h3>
+      <p class="short">Make your money grow over time.</p>
+      <p class="full">Compounding helps your money grow long-term.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+</footer>
+
+<script>
+
+  // Expand card
+  function toggleCard(card){
+    card.classList.toggle("active");
+  }
+
+  // Filter system
+  function filterCards(category, btn){
+
+    // active button UI
+    document.querySelectorAll('.filters button')
+      .forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // show/hide cards
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+
+      if(category === 'all'){
+        card.style.display = 'block';
+      }
+      else if(card.classList.contains(category)){
+        card.style.display = 'block';
+      }
+      else{
+        card.style.display = 'none';
+      }
+
+    });
+  }
+
+</script>
+
+</body>
+</html>

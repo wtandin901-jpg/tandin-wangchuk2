@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+body {
+  background: #f5f7ff;
+  color: #222;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #198754;
+  color: white;
+}
+.nav a {
+  color: white;
+  margin-left: 10px;
+  text-decoration: none;
+}
+.nav .active {
+  font-weight: bold;
+}
+
+.header {
+  text-align: center;
+  padding: 30px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 15px;
+}
+.summary div {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+.card input,
+.card select {
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
+}
+.card button {
+  width: 100%;
+  padding: 8px;
+  background: #198754;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.card p {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid {
+    grid-template-columns: 1fr; /* 👈 vertical layout */
+  }
+  .nav {
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav a {
+    display: block;
+    margin: 5px 0;
+  }
+}
+.card button {
+  width: 100%;
+  padding: 12px;              
+  background: #198754;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;            
+  border-radius: 6px;        
+  transition: all 0.2s ease;  
+}
+
+.card button:hover {
+  background: #146c43;        
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}

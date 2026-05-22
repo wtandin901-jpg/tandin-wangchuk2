@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PocketPlanner - Contact</title>
+
+  <style>
+    :root{
+      --green-main:#16a34a;
+      --green-dark:#15803d;
+      --green-light:#dcfce7;
+
+      --white:#ffffff;
+      --bg:#f5f7f6;
+
+      --text:#1f2937;
+      --text-light:#6b7280;
+
+      --border:#e5e7eb;
+
+      --shadow:0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .navbar{
+      background:var(--white);
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .navbar-inner{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:18px 0;
+    }
+
+    .nav-logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      font-size:24px;
+      font-weight:800;
+
+      color:var(--green-main);
+    }
+
+    .nav-logo span{
+      color:var(--text);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:24px;
+
+      list-style:none;
+    }
+
+    .nav-link{
+      color:var(--text-light);
+      font-weight:600;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:var(--green-main);
+    }
+
+    .nav-link.active::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+
+      width:100%;
+      height:3px;
+
+      background:var(--green-main);
+      border-radius:10px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--green-dark),var(--green-main));
+      color:white;
+      text-align:center;
+
+      padding:90px 20px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+    }
+
+    .circle1{
+      width:260px;
+      height:260px;
+
+      top:-80px;
+      right:-80px;
+    }
+
+    .circle2{
+      width:180px;
+      height:180px;
+
+      bottom:-60px;
+      left:-60px;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .small-title{
+      letter-spacing:2px;
+      margin-bottom:10px;
+      opacity:0.85;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:50px;
+      margin-bottom:14px;
+    }
+
+    .hero p{
+      max-width:600px;
+      margin:auto;
+      line-height:1.7;
+      opacity:0.9;
+    }
+
+    .main-container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+
+      padding:50px 0;
+    }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+
+      margin-bottom:30px;
+      flex-wrap:wrap;
+    }
+
+    .tab{
+      padding:12px 24px;
+      border:none;
+      border-radius:10px;
+
+      background:white;
+      color:var(--text-light);
+
+      font-weight:700;
+      cursor:pointer;
+
+      transition:0.3s;
+      box-shadow:var(--shadow);
+    }
+
+    .tab:hover{
+      background:var(--green-light);
+      color:var(--green-dark);
+    }
+
+    .tab.active{
+      background:var(--green-main);
+      color:white;
+    }
+
+    .content-grid{
+      display:grid;
+      grid-template-columns:1.3fr 1fr;
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:18px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+
+    .form-box h2{
+      margin-bottom:24px;
+      font-size:28px;
+    }
+
+    .two-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+
+      padding:14px;
+      margin-bottom:18px;
+
+      border:1px solid var(--border);
+      border-radius:10px;
+
+      font-size:15px;
+      background:white;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+      outline:none;
+      border-color:var(--green-main);
+      box-shadow:0 0 0 3px rgba(22,163,74,0.15);
+    }
+
+    textarea{
+      height:140px;
+      resize:none;
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    .row a{
+      color:var(--green-main);
+      font-weight:600;
+    }
+
+    .terms{
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    button{
+      width:100%;
+      border:none;
+
+      padding:14px;
+      border-radius:10px;
+
+      background:var(--green-main);
+      color:white;
+
+      font-size:16px;
+      font-weight:700;
+
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:var(--green-dark);
+      transform:translateY(-2px);
+    }
+
+    .info-item{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .info-item span{
+      font-size:24px;
+    }
+
+    .info-item small{
+      color:var(--text-light);
+    }
+
+    .info-item p{
+      font-weight:600;
+      margin-top:5px;
+    }
+
+    .map-card iframe{
+      width:100%;
+      height:260px;
+
+      border:none;
+      border-radius:14px;
+
+      margin-top:16px;
+    }
+
+    .features{
+      margin-top:18px;
+
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .features li{
+      list-style:none;
+      line-height:1.6;
+    }
+
+    .success{
+      text-align:center;
+    }
+
+    .success-icon{
+      font-size:60px;
+      margin-bottom:15px;
+    }
+
+    .footer{
+      background:#111827;
+      color:white;
+      text-align:center;
+
+      padding:28px;
+      margin-top:40px;
+    }
+
+
+    @media(max-width:900px){
+
+      .content-grid{
+        grid-template-columns:1fr;
+      }
+
+      .two-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+    }
+
+    @media(max-width:700px){
+
+      .navbar-inner{
+        flex-direction:column;
+        gap:16px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:16px;
+      }
+
+      .tabs{
+        flex-direction:column;
+      }
+
+      .tab{
+        width:100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+
+    <div class="navbar-inner">
+
+      <a href="Home_page.html" class="nav-logo">
+         Pocket<span>Planner</span>
+      </a>
+
+      <ul class="nav-links">
+
+        <li><a href="Home_page.html" class="nav-link">Home</a></li>
+
+        <li><a href="Budget-tool_page.html" class="nav-link">Budget</a></li>
+
+        <li><a href="Gallery_page.html" class="nav-link">Gallery</a></li>
+
+        <li><a href="Package_page.html" class="nav-link">Packages</a></li>
+
+        <li><a href="Resource_page.html" class="nav-link">Resources</a></li>
+
+        <li><a href="Contact_page.html" class="nav-link active">Sign In</a></li>
+
+      </ul>
+
+    </div>
+
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-circle circle1"></div>
+    <div class="hero-circle circle2"></div>
+
+    <div class="hero-content">
+
+      <p class="small-title">
+        ACCOUNT & SUPPORT
+      </p>
+
+      <h1>
+        Contact & Sign In
+      </h1>
+
+      <p>
+        Sign in to your account, create a new account,
+        or contact our support team anytime.
+      </p>
+
+    </div>
+
+  </section>
+
+  <main class="main-container">
+
+    <div class="content-grid">
+
+      <div>
+
+        <div class="card form-box">
+
+          <h2> Sign In</h2>
+
+          <input type="email" placeholder="Email Address">
+
+          <input type="password" placeholder="Password">
+
+          <div class="row">
+
+            <label>
+              <input type="checkbox">
+              Remember me
+            </label>
+
+            <a href="#">
+              Forgot password?
+            </a>
+
+          </div>
+
+          <button>
+            Sign In
+          </button>
+
+        </div>
+
+        <div class="card form-box">
+
+          <h2> Create Account</h2>
+
+          <div class="two-grid">
+
+            <input type="text" placeholder="First Name">
+
+            <input type="text" placeholder="Last Name">
+
+          </div>
+
+          <input type="email" placeholder="Email Address">
+
+          <input type="password" placeholder="Create Password">
+
+          <select>
+            <option>Starter Plan</option>
+            <option>Standard Plan</option>
+            <option>Premium Plan</option>
+          </select>
+
+          <label class="terms">
+
+            <input type="checkbox">
+
+            I agree to Terms & Conditions
+
+          </label>
+
+          <button>
+            Create Account
+          </button>
+
+        </div>
+
+        <div class="card form-box">
+
+          <h2> Contact Us</h2>
+
+          <div class="two-grid">
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Email">
+
+          </div>
+
+          <select>
+            <option>Select Topic</option>
+            <option>Support</option>
+            <option>Billing</option>
+            <option>Feedback</option>
+          </select>
+
+          <textarea placeholder="Write your message..."></textarea>
+
+          <button>
+            Send Message
+          </button>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <div class="card">
+
+          <h3> Contact Information</h3>
+
+          <div class="info-item">
+
+            <span></span>
+
+            <div>
+              <small>Email</small>
+              <p>support@pocketplanner.bt</p>
+            </div>
+
+          </div>
+
+          <div class="info-item">
+
+            <span></span>
+
+            <div>
+              <small>Phone</small>
+              <p>+975 17 123 456</p>
+            </div>
+
+          </div>
+
+          <div class="info-item">
+
+            <span></span>
+
+            <div>
+              <small>Office</small>
+              <p>Sherubtse College, Bhutan</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card map-card">
+
+          <h3> Location Map</h3>
+
+          <iframe
+            src="https://maps.google.com/maps?q=Sherubtse%20College&t=&z=13&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+
+        </div>
+
+        <div class="card">
+
+          <h3> Why Use PocketPlanner?</h3>
+
+          <ul class="features">
+
+            <li> Financial reports and charts</li>
+
+            <li> Savings goal tracking</li>
+
+            <li> Secure account protection</li>
+
+            <li> Smart finance tips</li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+  <footer >
+  </footer>
+
+</body>
+</html>
